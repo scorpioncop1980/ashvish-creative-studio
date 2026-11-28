@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="day" data-page="firefly">
+<html lang="en" data-theme="night" data-page="firefly">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -124,6 +124,11 @@ html[data-page="play"] .nav-divya{display:none!important}
 html[data-page="play"] .nav-ebooks{display:none!important}
 html[data-page="play"] .nav-janma{display:none!important}
 html[data-page="play"] .nav-blog{display:none!important}
+html[data-page="audio"] .nav-firefly{display:none!important}
+html[data-page="audio"] .nav-divya{display:none!important}
+html[data-page="audio"] .nav-ebooks{display:none!important}
+html[data-page="audio"] .nav-janma{display:none!important}
+html[data-page="audio"] .nav-blog{display:none!important}
 .mini-card img.mc-janma1{object-position:50% 42%}
 .mini-card img.mc-janma2{object-position:50% 38%}
 .mini-card img.mc-det1{object-position:50% 32%}
@@ -220,6 +225,32 @@ html[data-theme="night"] #page-play .section{background:linear-gradient(180deg,#
 #page-tools .buy-card.poster-card .btn{margin:0 18px 18px}
 #page-tools .buy-grid{grid-template-columns:repeat(3,1fr)}
 #page-play .buy-grid{grid-template-columns:repeat(3,1fr)}
+/* ---------- Audio Stories — night (#2B0A1C family), card look kept from standalone page ---------- */
+#page-audio .section{background:linear-gradient(180deg,#2b0a1c 0%,#380d24 55%,#3a0d25 100%)}
+#page-audio .section-head h2{font-family:'Dancing Script',cursive;font-weight:700;letter-spacing:0;font-size:clamp(38px,4.2vw,52px);color:#fdeef5}
+#page-audio .section-head p{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(19px,2.2vw,23px);color:#eab0c8}
+#page-audio .stories{display:flex;flex-direction:column;gap:26px}
+#page-audio .story-card{background:#47122e;border:2px solid #7f1d4d;border-radius:22px;overflow:hidden;display:flex;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+#page-audio .story-cover{flex:0 0 300px}
+#page-audio .story-cover img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:2/3}
+#page-audio .story-body{flex:1;padding:26px 28px 24px;min-width:0}
+#page-audio .story-body h2{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(30px,3.4vw,38px);line-height:1.15;margin:0 0 2px;color:#fdeef5}
+#page-audio .story-body .hi-title{font:700 19px/1.4 "DM Sans",Arial,sans-serif;color:#eab0c8;margin:0 0 16px}
+#page-audio .player{margin:0 0 16px}
+#page-audio .player label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
+#page-audio .player label .lang-en{color:#f9a8d4}
+#page-audio .player label .lang-hi{color:#c7ceff}
+#page-audio .player audio{width:100%;display:block}
+#page-audio .moral{margin:4px 0 0;padding:14px 16px;background:#3a0d25;border-left:5px solid #b5ead7;border-radius:0 12px 12px 0;font-size:15.5px;color:#fdeef5}
+#page-audio .moral b{color:#b5ead7}
+#page-audio .coming-soon{padding:6px 0 30px;text-align:center}
+#page-audio .coming-soon p{display:inline-block;margin:0;background:#c7ceff;color:#3d3436;font-weight:700;font-size:16px;border-radius:999px;padding:12px 26px}
+@media(max-width:640px){
+#page-audio .story-card{flex-direction:column}
+#page-audio .story-cover{flex:none;max-width:300px;margin:0 auto}
+#page-audio .story-cover img{aspect-ratio:2/3}
+#page-audio .story-body{padding:20px 18px}
+}
 #ff-recommended .prod-poster{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 /* ---------- Homepage Play Zone hero banner ---------- */
 #page-firefly .play-hero{max-width:1280px;margin:0 auto;padding:28px 28px 0}
@@ -390,7 +421,6 @@ html[data-theme="night"] #page-play .section{background:linear-gradient(180deg,#
       <a href="#post-drama-twists-nov28">Drama Twists — Nov 28</a>
     </nav>
     <div class="head-actions">
-      <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch to night mode" title="Switch to night mode">🌙</button>
       <a class="cta nav-firefly" href="#ff-books">Explore Books →</a>
       <a class="cta nav-divya" href="#books">Explore Books →</a>
       <a class="cta nav-ebooks" href="#eb-books">Explore Books →</a>
@@ -407,7 +437,7 @@ html[data-theme="night"] #page-play .section{background:linear-gradient(180deg,#
     <a href="#/ebooks" id="tabEbooks">E-Books</a>
     <a href="#/tools" id="tabTools">Free Tools</a>
     <a href="#/play" id="tabPlay">Play Zone</a>
-    <a href="audio-stories.html" id="tabStories">🎧 Audio Stories</a>
+    <a href="#/audio" id="tabStories">🎧 Audio Stories</a>
     <a href="#/janma" id="tabJanma" style="display:none">JanmaPatri</a>
     <a href="#/blog" id="tabBlog">Blog</a>
   </div>
@@ -971,6 +1001,51 @@ html[data-theme="night"] #page-play .section{background:linear-gradient(180deg,#
   </section>
 </div><!-- /page-blog -->
 
+
+<div id="page-audio" class="page-view" hidden>
+  <!-- ================= AUDIO STORIES ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div><h2>Audio Stories</h2><p>Listen, laugh and learn — stories for little ears, in English and Hindi.</p></div>
+        <span class="pill" style="margin-left:auto">🎧 AUDIO STORIES</span>
+      </div>
+      <div class="stories">
+
+        <!-- ===== STORY CARD 1: The Monkey and the Crocodile ===== -->
+        <article class="story-card">
+          <div class="story-cover">
+            <img src="monkey-crocodile-cover.webp" alt="The Monkey and the Crocodile — a monkey on a jamun tree above a crocodile in the river">
+          </div>
+          <div class="story-body">
+            <h2>The Monkey and the Crocodile</h2>
+            <p class="hi-title">बंदर और मगरमच्छ</p>
+
+            <div class="player">
+              <label><span class="lang-en">🎧 English — 3:43</span></label>
+              <audio controls preload="metadata" src="Monkey_and_Crocodile_Story_English.mp3"></audio>
+            </div>
+
+            <div class="player">
+              <label><span class="lang-hi">🎧 Hindi — 4:25</span></label>
+              <audio controls preload="metadata" src="Monkey_and_Crocodile_Story_Hindi.mp3"></audio>
+            </div>
+
+            <p class="moral"><b>Moral (सीख):</b> Stay calm, think quickly, and a clever mind can save you from the greatest danger.</p>
+          </div>
+        </article>
+        <!-- ===== END OF STORY CARD 1 ===== -->
+
+        <!-- ADD THE NEXT STORY CARD HERE (copy the article.story-card block above, same pattern: cover, titles, English + Hindi players, moral) -->
+
+      </div>
+      <div class="coming-soon">
+        <p>🎧 More stories coming soon — new stories every week!</p>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-audio -->
+
 <div id="page-tools" class="page-view" hidden>
   <section class="section" id="ff-tools">
     <div class="wrap">
@@ -1055,18 +1130,14 @@ html[data-theme="night"] #page-play .section{background:linear-gradient(180deg,#
   });
 
   /* Day / Night — har page ka apna colour, dono look isi site par */
-  var root=document.documentElement, toggle=document.getElementById('themeToggle');
+  var root=document.documentElement;
   var metaTag=document.querySelector('meta[name="theme-color"]');
   function currentPage(){ var p=root.getAttribute('data-page'); return (p==='divya'||p==='ebooks'||p==='janma')?p:'firefly'; }
-  function applyTheme(t){
-    var night=t==='night';
-    root.setAttribute('data-theme',night?'night':'day');
-    toggle.textContent=night?'☀️':'🌙';
-    toggle.setAttribute('aria-label',night?'Switch to day mode':'Switch to night mode');
-    toggle.title=night?'Switch to day mode':'Switch to night mode';
+  function applyTheme(){
+    root.setAttribute('data-theme','night');
     if(metaTag){
       var pg=currentPage();
-      var c = pg==='divya' ? (night?'#07242F':'#FFFAF0') : pg==='janma' ? (night?'#2A0812':'#FFF8F5') : pg==='ebooks' ? (night?'#06231B':'#F7FEF8') : (night?'#2B0A1C':'#FFF6F9');
+      var c = pg==='divya' ? '#07242F' : pg==='janma' ? '#2A0812' : pg==='ebooks' ? '#06231B' : '#2B0A1C';
       metaTag.setAttribute('content',c);
     }
   }
@@ -1078,6 +1149,7 @@ html[data-theme="night"] #page-play .section{background:linear-gradient(180deg,#
   var pageBlog=document.getElementById('page-blog');
   var pageTools=document.getElementById('page-tools');
   var pagePlay=document.getElementById('page-play');
+  var pageAudio=document.getElementById('page-audio');
   var tabFirefly=document.getElementById('tabFirefly');
   var tabDivya=document.getElementById('tabDivya');
   var tabEbooks=document.getElementById('tabEbooks');
@@ -1085,8 +1157,9 @@ html[data-theme="night"] #page-play .section{background:linear-gradient(180deg,#
   var tabBlog=document.getElementById('tabBlog');
   var tabTools=document.getElementById('tabTools');
   var tabPlay=document.getElementById('tabPlay');
+  var tabStories=document.getElementById('tabStories');
   function showPage(p,scrollTop){
-    if(p!=='divya'&&p!=='ebooks'&&p!=='janma'&&p!=='blog'&&p!=='tools'&&p!=='play') p='firefly';
+    if(p!=='divya'&&p!=='ebooks'&&p!=='janma'&&p!=='blog'&&p!=='tools'&&p!=='play'&&p!=='audio') p='firefly';
     root.setAttribute('data-page',p);
     pageFirefly.hidden=p!=='firefly';
     pageDivya.hidden=p!=='divya';
@@ -1095,6 +1168,7 @@ html[data-theme="night"] #page-play .section{background:linear-gradient(180deg,#
     pageBlog.hidden=p!=='blog';
     pageTools.hidden=p!=='tools';
     pagePlay.hidden=p!=='play';
+    pageAudio.hidden=p!=='audio';
     tabFirefly.classList.toggle('pt-active',p==='firefly');
     tabDivya.classList.toggle('pt-active',p==='divya');
     tabEbooks.classList.toggle('pt-active',p==='ebooks');
@@ -1102,8 +1176,9 @@ html[data-theme="night"] #page-play .section{background:linear-gradient(180deg,#
     tabBlog.classList.toggle('pt-active',p==='blog');
     tabTools.classList.toggle('pt-active',p==='tools');
     tabPlay.classList.toggle('pt-active',p==='play');
-    document.title=p==='divya'?'Divya Drishti — Ashvish Creative Studio':p==='janma'?'JanmaPatri — Ashvish Creative Studio':p==='ebooks'?'E-Books — Ashvish Creative Studio':p==='blog'?'Blog — Ashvish Creative Studio':p==='tools'?'Free Tools — Ashvish Creative Studio':p==='play'?'Play Zone — Ashvish Creative Studio':'Firefly Brothers — Ashvish Creative Studio';
-    applyTheme(root.getAttribute('data-theme')||'day');
+    tabStories.classList.toggle('pt-active',p==='audio');
+    document.title=p==='divya'?'Divya Drishti — Ashvish Creative Studio':p==='janma'?'JanmaPatri — Ashvish Creative Studio':p==='ebooks'?'E-Books — Ashvish Creative Studio':p==='blog'?'Blog — Ashvish Creative Studio':p==='tools'?'Free Tools — Ashvish Creative Studio':p==='play'?'Play Zone — Ashvish Creative Studio':p==='audio'?'Audio Stories — Ashvish Creative Studio':'Firefly Brothers — Ashvish Creative Studio';
+    applyTheme();
     if(scrollTop) window.scrollTo(0,0);
   }
   function routeFromHash(scrollTop){
@@ -1114,11 +1189,11 @@ html[data-theme="night"] #page-play .section{background:linear-gradient(180deg,#
     else if(location.hash==='#/blog') showPage('blog',scrollTop);
     else if(location.hash==='#/tools') showPage('tools',scrollTop);
     else if(location.hash==='#/play') showPage('play',scrollTop);
+    else if(location.hash==='#/audio') showPage('audio',scrollTop);
   }
   window.addEventListener('hashchange',function(){ routeFromHash(true); });
-  showPage(location.hash==='#/divya'?'firefly':location.hash==='#/ebooks'?'ebooks':location.hash==='#/janma'?'firefly':location.hash==='#/blog'?'blog':location.hash==='#/tools'?'tools':location.hash==='#/play'?'play':'firefly',false);
-  applyTheme('day');
-  toggle.addEventListener('click',function(){ applyTheme(root.getAttribute('data-theme')==='night'?'day':'night'); });
+  showPage(location.hash==='#/divya'?'firefly':location.hash==='#/ebooks'?'ebooks':location.hash==='#/janma'?'firefly':location.hash==='#/blog'?'blog':location.hash==='#/tools'?'tools':location.hash==='#/play'?'play':location.hash==='#/audio'?'audio':'firefly',false);
+  applyTheme();
 
   document.getElementById('year').textContent=new Date().getFullYear();
 })();
